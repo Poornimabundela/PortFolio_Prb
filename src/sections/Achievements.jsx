@@ -19,7 +19,9 @@ export default function Achievements() {
         setAchievements(items);
         setState("ready");
       })
-      .catch(() => setState("error"));
+      .catch(() => {
+        if (!initialAchievements) setState("error");
+      });
     return undefined;
   }, [initialAchievements]);
 

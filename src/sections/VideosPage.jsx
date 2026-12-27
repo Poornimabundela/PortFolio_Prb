@@ -80,7 +80,9 @@ export function VideosSection({ fullPage = false }) {
         setVideos(items);
         setState("ready");
       })
-      .catch(() => { if (active) setState("error"); });
+      .catch(() => {
+        if (active && !initialVideos) setState("error");
+      });
     return () => { active = false; };
   }, [initialVideos]);
 

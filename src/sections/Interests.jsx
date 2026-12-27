@@ -15,7 +15,9 @@ export default function Interests() {
         setHobbies(items);
         setState("ready");
       })
-      .catch(() => setState("error"));
+      .catch(() => {
+        if (!initialHobbies) setState("error");
+      });
     return undefined;
   }, [initialHobbies]);
 

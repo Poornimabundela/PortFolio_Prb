@@ -40,7 +40,9 @@ function HomePage() {
           setProfileError("");
         }
       })
-      .catch((error) => { if (active) setProfileError(error.message); });
+      .catch((error) => {
+        if (active && !initialProfile) setProfileError(error.message);
+      });
     return () => { active = false; };
   }, [initialProfile]);
 

@@ -16,7 +16,9 @@ export default function Projects() {
         setProjects(items);
         setState("ready");
       })
-      .catch(() => setState("error"));
+      .catch(() => {
+        if (!initialProjects) setState("error");
+      });
     return undefined;
   }, [initialProjects]);
 
