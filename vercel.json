@@ -1,7 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
-    { "source": "/videos", "destination": "/videos/index.html" },
-    { "source": "/(.*)", "destination": "/" }
-  ]
-}
