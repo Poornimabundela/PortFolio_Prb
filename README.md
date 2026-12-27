@@ -63,9 +63,9 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The default API URL is `http://localhost:5000/api`. If the API uses another address, change `VITE_API_URL` in the root `.env` and set the matching website origin as `FRONTEND_URL` in `server/.env`. Sign in at `http://localhost:5173/admin/login`.
+The default API URL is `https://portfolio-prb-1.onrender.com/api`. For local API development, set `VITE_API_URL=http://localhost:5000/api` in the root `.env`. The backend must allow the frontend origin through `FRONTEND_URL`. Sign in at `http://localhost:5173/admin/login`.
 
-For a production build, set `VITE_SITE_URL` to the canonical website origin and `VITE_PRERENDER_ORIGIN` to the frontend origin accepted by the API (the same value as `FRONTEND_URL`). The build reads the public API feeds to generate HTML for the homepage, videos page, and each project. Configure `VITE_API_URL` to the deployed API base URL before building a deployment. If no site URL is supplied, the generated canonical and sitemap use `https://YOUR-DOMAIN.com` as a placeholder.
+For a production build, set `VITE_SITE_URL` to the canonical website origin and `VITE_PRERENDER_ORIGIN` to the frontend origin accepted by the API (the same value as `FRONTEND_URL`). The build reads public API feeds to generate HTML for the homepage, videos page, and each project. `VITE_PRERENDER_API_URL` can override the data source for local builds; otherwise prerender uses `VITE_API_URL`. If no site URL is supplied, the generated canonical and sitemap use `https://YOUR-DOMAIN.com` as a placeholder.
 
 Production build and preview (the API must be running and its public endpoints must be reachable during the build):
 
@@ -92,7 +92,7 @@ npm run preview
 1. **MongoDB Atlas:** create a free database cluster, a database user, and an IP access rule suitable for your API host. Use its connection string as `MONGODB_URI`.
 2. **Cloudinary (for uploaded videos):** create a free account and add the cloud name, API key, and API secret to the backend environment. YouTube-hosted videos do not require Cloudinary.
 3. **API on Render:** create a free Web Service from this repository with root directory `server`, build command `npm install`, and start command `npm start`. Set the backend variables from `server/.env.example`; use the deployed frontend origin (without a trailing slash) as `FRONTEND_URL`, set `NODE_ENV=production`, and use a strong random `JWT_SECRET`. After deploy, run `npm run seed` from the service's shell once to create the admin account.
-4. **Website on Vercel:** import the repository, use `npm run build` and `dist`, and set `VITE_API_URL` to the deployed API URL plus `/api` (for example, `https://your-api.onrender.com/api`). The included rewrite supports `/admin` client-side routes.
+4. **Website on Vercel:** import the repository, use `npm run build` and `dist`, and set `VITE_API_URL=https://portfolio-prb-1.onrender.com/api`. The included rewrite supports `/admin` client-side routes.
 5. Once the frontend URL is assigned, set that exact origin in the Render `FRONTEND_URL` variable and redeploy the API. Production sessions use secure, cross-site cookies; the frontend must use HTTPS.
 
 Free hosting plans may sleep when idle. Keep all real credentials in the hosting provider's environment settings and local `.env` files; never commit them.

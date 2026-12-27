@@ -10,7 +10,8 @@ const dist = path.join(root, "dist");
 const mode = process.env.NODE_ENV || "production";
 const rootEnv = loadEnv(mode, root, "");
 const serverEnv = loadEnv(mode, path.join(root, "server"), "");
-const apiBase = (process.env.VITE_API_URL || rootEnv.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+const apiBase = (process.env.VITE_API_URL || rootEnv.VITE_API_URL || "https://portfolio-prb-1.onrender.com/api").replace(/\/+$/, "");
+const prerenderApiBase = (process.env.VITE_PRERENDER_API_URL || rootEnv.VITE_PRERENDER_API_URL || apiBase).replace(/\/+$/, "");
 const siteUrl = (process.env.VITE_SITE_URL || rootEnv.VITE_SITE_URL || "https://YOUR-DOMAIN.com").replace(/\/+$/, "");
 const requestOrigin = process.env.VITE_PRERENDER_ORIGIN
   || rootEnv.VITE_PRERENDER_ORIGIN
@@ -32,7 +33,7 @@ function projectSlug(project) {
 }
 
 async function getPublicData(endpoint) {
-  const response = await fetch(`${apiBase}/${endpoint}`, {
+  const response = await fetch(`${prerenderApiBase}/${endpoint}`, {
     headers: { Origin: requestOrigin },
   });
   if (!response.ok) {
@@ -166,7 +167,7 @@ try {
   const robotsPath = path.join(dist, "robots.txt");
   const robots = await readFile(robotsPath, "utf8");
   await writeFile(robotsPath, robots.replaceAll("https://YOUR-DOMAIN.com", siteUrl));
-  console.info(`Prerendered ${pages.length} public routes using data from ${apiBase}.`);
+  console.info(`Prerendered ${pages.length} public routes using data from ${prerenderApiBase}.`);
 } finally {
   await vite.close();
 }
