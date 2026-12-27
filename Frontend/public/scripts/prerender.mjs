@@ -5,7 +5,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { createServer, loadEnv } from "vite";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dist = path.join(root, "dist");
 const mode = process.env.NODE_ENV || "production";
 const rootEnv = loadEnv(mode, root, "");
@@ -112,7 +112,7 @@ const vite = await createServer({
 });
 
 try {
-  const { renderPage } = await vite.ssrLoadModule("/src/entry-server.jsx");
+  const { renderPage } = await vite.ssrLoadModule("/entry-server.jsx");
   const template = await readFile(path.join(dist, "index.html"), "utf8");
   const homePage = {
     url: `${siteUrl}/`,
