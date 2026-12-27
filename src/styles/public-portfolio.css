@@ -783,6 +783,27 @@ html {
   box-shadow: 0 10px 30px color-mix(in srgb, var(--public-text) 5%, transparent);
 }
 
+.project-detail-card {
+  max-width: 1040px;
+  margin: 28px auto 0;
+}
+
+.public-project-media.project-detail-media {
+  height: clamp(240px, 48vw, 500px);
+}
+
+.project-detail-back {
+  max-width: 1040px;
+  margin: 20px auto 0;
+}
+
+.project-detail-back a {
+  color: var(--public-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .public-project-media {
   height: 220px;
   overflow: hidden;
@@ -825,6 +846,16 @@ html {
   font-family: "Playfair Display", Georgia, serif;
   font-size: 1.16rem;
   font-weight: 700;
+}
+
+.public-project-title h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.public-project-title h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .public-project-body > p {

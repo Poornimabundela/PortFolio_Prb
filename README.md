@@ -2,6 +2,20 @@
 
 A React/Vite portfolio with a private admin dashboard and an Express, MongoDB, and Mongoose API. Projects, achievements, and contact messages are managed through the dashboard at `/admin`.
 
+## Features
+
+- Responsive public portfolio with profile, skills, achievements, hobbies, videos, and contact sections.
+- Admin-managed projects, photos, achievements, hobbies, published videos, resume, and theme song.
+- Individual, pre-rendered project pages using the saved project descriptions.
+- Search metadata, Person structured data, `robots.txt`, and a generated sitemap.
+- Uploaded project, hobby, and profile images are resized and compressed to WebP when that reduces their size.
+
+## Tech stack
+
+- Frontend: React 18, React Router, Vite, GSAP.
+- Backend: Node.js, Express, Mongoose, MongoDB GridFS.
+- Supporting services: Cloudinary for uploaded demo videos; bcrypt and JWT for admin authentication.
+
 ## Local setup
 
 ### Requirements
@@ -51,7 +65,9 @@ npm run dev
 
 The default API URL is `http://localhost:5000/api`. If the API uses another address, change `VITE_API_URL` in the root `.env` and set the matching website origin as `FRONTEND_URL` in `server/.env`. Sign in at `http://localhost:5173/admin/login`.
 
-Production build and preview:
+For a production build, set `VITE_SITE_URL` to the canonical website origin and `VITE_PRERENDER_ORIGIN` to the frontend origin accepted by the API (the same value as `FRONTEND_URL`). The build reads the public API feeds to generate HTML for the homepage, videos page, and each project. Configure `VITE_API_URL` to the deployed API base URL before building a deployment. If no site URL is supplied, the generated canonical and sitemap use `https://YOUR-DOMAIN.com` as a placeholder.
+
+Production build and preview (the API must be running and its public endpoints must be reachable during the build):
 
 ```powershell
 npm run build

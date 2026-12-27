@@ -49,7 +49,7 @@ export default function About({ profile }) {
           <div className="public-photo public-about-photo">
             {aboutImageUrl
               && !imageFailed
-              ? <img src={aboutImageUrl} alt={identity.name} loading="lazy" onError={() => setImageFailed(true)} />
+              ? <img src={aboutImageUrl} alt={`Portrait of ${identity.name}`} loading="lazy" onError={() => setImageFailed(true)} />
               : <div className="public-photo-placeholder" role={imageFailed ? "alert" : undefined}><span>{imageFailed ? <>ABOUT PHOTO<br />UNAVAILABLE</> : <>ABOUT PHOTO<br />PLACEHOLDER</>}</span></div>}
           </div>
         </div>

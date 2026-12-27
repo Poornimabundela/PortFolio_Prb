@@ -1,12 +1,21 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 import App from "./App";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const rootElement = document.getElementById("root");
+const dataElement = document.getElementById("portfolio-initial-data");
+const initialData = dataElement ? JSON.parse(dataElement.textContent || "{}") : null;
+const application = (
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <App initialData={initialData} />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, application);
+} else {
+  createRoot(rootElement).render(application);
+}

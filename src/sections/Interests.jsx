@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { apiRequest, imageUrlFor } from "../lib/api";
+import { usePrerenderData } from "../context/PrerenderData";
 
 export default function Interests() {
-  const [hobbies, setHobbies] = useState([]);
-  const [state, setState] = useState("loading");
+  const initialData = usePrerenderData();
+  const initialHobbies = initialData?.hobbies;
+  const [hobbies, setHobbies] = useState(initialHobbies || []);
+  const [state, setState] = useState(initialHobbies ? "ready" : "loading");
   const [failedImages, setFailedImages] = useState({});
 
   useEffect(() => {
@@ -13,7 +16,8 @@ export default function Interests() {
         setState("ready");
       })
       .catch(() => setState("error"));
-  }, []);
+    return undefined;
+  }, [initialHobbies]);
 
   return (
     <section className="public-section page-container" id="hobbies" aria-labelledby="hobbies-title">

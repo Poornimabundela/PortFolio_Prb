@@ -19,7 +19,7 @@ export default function Hero({ profile }) {
     <section className="public-hero page-container" id="home" aria-labelledby="hero-title">
       <div className="public-hero-copy">
         <p className="public-eyebrow"> Welcome ,HELLO I’M</p>
-        <h1 id="hero-title">Poornima R.B.<br /><span>Full stack developer</span></h1>
+        <h1 id="hero-title">{identity.name}<br /><span>Full stack developer</span></h1>
         <p className="public-hero-intro">{identity.intro}</p>
         <div className="public-hero-actions">
           <a className="public-button public-button-blue" href="#projects">View My Work <span aria-hidden="true">↗</span></a>
@@ -37,7 +37,7 @@ export default function Hero({ profile }) {
         <div className="public-photo public-hero-photo">
           {profileImageUrl
             && !imageFailed
-            ? <img src={profileImageUrl} alt={identity.name} onError={() => setImageFailed(true)} />
+            ? <img src={profileImageUrl} alt={`Portrait of ${identity.name}`} fetchpriority="high" onError={() => setImageFailed(true)} />
             : <div className="public-photo-placeholder" role={imageFailed ? "alert" : undefined}><span>{imageFailed ? <>PHOTO<br />UNAVAILABLE</> : <>PHOTO<br />PLACEHOLDER</>}</span></div>}
         </div>
         <svg ref={armorRef} className="armor-overlay" viewBox="0 0 430 470" aria-hidden="true">

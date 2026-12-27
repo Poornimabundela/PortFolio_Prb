@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import Navbar from "./components/Navbar";
 import ScrollReveal from "./components/ScrollReveal";
 import Hero from "./sections/Hero";
@@ -11,15 +11,24 @@ import Achievements from "./sections/Achievements";
 import Interests from "./sections/Interests";
 import Contact from "./sections/Contact";
 import VideosPage, { VideosSection } from "./sections/VideosPage";
+import ProjectDetailPage from "./sections/ProjectDetailPage";
 import Admin from "./admin/Admin";
 import { apiRequest } from "./lib/api";
+import { PrerenderDataProvider, usePrerenderData } from "./context/PrerenderData";
 import "./styles/global.css";
 import "./styles/admin.css";
 import "./styles/portfolio-theme.css";
 import "./styles/public-portfolio.css";
 
 function HomePage() {
-  const [profile, setProfile] = useState({ profileImageId: "", profileImageUrl: "", aboutImageId: "", aboutImageUrl: "" });
+  const initialData = usePrerenderData();
+  const initialProfile = initialData?.profile;
+  const [profile, setProfile] = useState(() => initialProfile || {
+    profileImageId: "",
+    profileImageUrl: "",
+    aboutImageId: "",
+    aboutImageUrl: "",
+  });
   const [profileError, setProfileError] = useState("");
 
   useEffect(() => {
@@ -33,7 +42,7 @@ function HomePage() {
       })
       .catch((error) => { if (active) setProfileError(error.message); });
     return () => { active = false; };
-  }, []);
+  }, [initialProfile]);
 
   return (
     <div className="portfolio-page">
@@ -54,13 +63,19 @@ function HomePage() {
   );
 }
 
-export default function App() {
+export default function App({ initialData: providedInitialData }) {
+  const initialData = providedInitialData
+    ?? (typeof window !== "undefined" ? window.__PORTFOLIO_INITIAL_DATA__ || null : null);
+
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/videos" element={<VideosPage />} />
-      <Route path="/admin/*" element={<Admin />} />
-      <Route path="*" element={<HomePage />} />
-    </Routes>
+    <PrerenderDataProvider value={initialData}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/videos" element={<VideosPage />} />
+        <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="/admin/*" element={<Admin />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </PrerenderDataProvider>
   );
 }

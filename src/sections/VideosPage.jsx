@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { apiRequest, imageUrlFor } from "../lib/api";
+import { usePrerenderData } from "../context/PrerenderData";
 
 function youtubeEmbedUrl(value) {
   try {
@@ -66,8 +67,10 @@ function VideoCard({ video }) {
 }
 
 export function VideosSection({ fullPage = false }) {
-  const [videos, setVideos] = useState([]);
-  const [state, setState] = useState("loading");
+  const initialData = usePrerenderData();
+  const initialVideos = initialData?.videos;
+  const [videos, setVideos] = useState(initialVideos || []);
+  const [state, setState] = useState(initialVideos ? "ready" : "loading");
 
   useEffect(() => {
     let active = true;
@@ -79,7 +82,7 @@ export function VideosSection({ fullPage = false }) {
       })
       .catch(() => { if (active) setState("error"); });
     return () => { active = false; };
-  }, []);
+  }, [initialVideos]);
 
   return (
     <section

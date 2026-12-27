@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { apiRequest, imageUrlFor } from "../lib/api";
+import { Link } from "react-router";
+import { usePrerenderData } from "../context/PrerenderData";
+import { projectSlug } from "../lib/projectSlug";
 
 export default function Projects() {
-  const [projects, setProjects] = useState([]);
-  const [state, setState] = useState("loading");
+  const initialData = usePrerenderData();
+  const initialProjects = initialData?.projects;
+  const [projects, setProjects] = useState(initialProjects || []);
+  const [state, setState] = useState(initialProjects ? "ready" : "loading");
 
   useEffect(() => {
     apiRequest("/projects")
@@ -12,13 +17,14 @@ export default function Projects() {
         setState("ready");
       })
       .catch(() => setState("error"));
-  }, []);
+    return undefined;
+  }, [initialProjects]);
 
   return (
     <section className="public-section page-container" id="projects" aria-labelledby="projects-title">
       <div className="public-section-heading">
         <p className="public-eyebrow">A FEW THINGS I’VE BUILT</p>
-        <h2 id="projects-title">Selected <span>Work</span></h2>
+        <h2 id="projects-title">Selected <span>Projects</span></h2>
       </div>
       {state === "loading" && <div className="state-panel" role="status"><p>Loading projects…</p></div>}
       {state === "error" && <div className="state-panel" role="alert"><p>Projects couldn’t be loaded right now. Please try again later.</p></div>}
@@ -39,7 +45,7 @@ export default function Projects() {
                       : <div className="public-project-placeholder"><span>PROJECT IMAGE<br />PLACEHOLDER</span></div>}
                 </div>
                 <div className="public-project-body">
-                  <div className="public-project-title"><h3>{project.title}</h3></div>
+                  <div className="public-project-title"><h3><Link to={`/projects/${projectSlug(project)}`}>{project.title}</Link></h3></div>
                   <p>{project.description}</p>
                   {project.techStack?.length > 0 && <ul className="public-tags">{project.techStack.map((tech) => <li key={tech}>{tech}</li>)}</ul>}
                   <div className="public-project-links">

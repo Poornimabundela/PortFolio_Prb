@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { apiRequest } from "../lib/api";
+import { usePrerenderData } from "../context/PrerenderData";
 
 const certifications = [
   { title: "Advanced C++", provider: "HackerRank" },
@@ -7,8 +8,10 @@ const certifications = [
 ];
 
 export default function Achievements() {
-  const [achievements, setAchievements] = useState([]);
-  const [state, setState] = useState("loading");
+  const initialData = usePrerenderData();
+  const initialAchievements = initialData?.achievements;
+  const [achievements, setAchievements] = useState(initialAchievements || []);
+  const [state, setState] = useState(initialAchievements ? "ready" : "loading");
 
   useEffect(() => {
     apiRequest("/achievements")
@@ -17,7 +20,8 @@ export default function Achievements() {
         setState("ready");
       })
       .catch(() => setState("error"));
-  }, []);
+    return undefined;
+  }, [initialAchievements]);
 
   return (
     <section className="public-section public-band" id="achievements" aria-labelledby="achievements-title">

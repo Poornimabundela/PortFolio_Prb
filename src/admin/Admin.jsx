@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { apiRequest, imageUrlFor, jsonBody, resumeUrlFor } from "../lib/api";
+import { compressImage } from "../lib/compressImage";
 
 function Admin({ children }) {
   const [admin, setAdmin] = useState(null);
@@ -316,7 +317,7 @@ function ItemForm({ type, item, onSave, onCancel }) {
       if (kind === "image") await discardPendingImage();
       if (kind === "video") await discardPendingVideo();
       const data = new FormData();
-      data.append(kind, file);
+      data.append(kind, kind === "image" ? await compressImage(file) : file);
       if (kind === "image") {
         console.info("[image-flow] React FormData ready", {
           field: kind,
@@ -664,7 +665,7 @@ function ProfilePhotoSetting({ title, description, imageId, imageUrl, onSave }) 
     let uploadedImageId = "";
     try {
       const data = new FormData();
-      data.append("image", file);
+      data.append("image", await compressImage(file));
       const result = await apiRequest("/uploads/image", { method: "POST", body: data });
       uploadedImageId = result.imageId;
       await onSave(result.imageId);
